@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pengaturan - VLAN BLOK</title>
+<link rel="stylesheet" href="../static/main.css">
+</head>
+<body data-root="../">
+<header class="topbar">
+    <div class="topbar-in">
+        <a class="back-big" href="../index.html"></a>
+        <div class="topbar-title"><b>Pengaturan</b><small>Suara, animasi, nama, reset</small></div>
+        <div class="topbar-tools">
+            <a class="sq home-btn" href="../index.html"></a>
+            <button type="button" class="sq" id="sound-btn"></button>
+        </div>
+    </div>
+</header>
+<main>
+    <h1 class="vh">Pengaturan</h1>
+    <div class="tiles">
+        <section class="slab">
+            <h2>Suara</h2>
+            <p class="dim">Bunyi klik, benar, salah, menang.</p>
+            <div class="toggles">
+                <button type="button" class="tgl" id="cfg-sound" aria-pressed="true">Suara: nyala</button>
+                <button type="button" class="tgl" id="cfg-test">Tes bunyi</button>
+            </div>
+        </section>
+        <section class="slab">
+            <h2>Animasi</h2>
+            <p class="dim">Kurangi gerakan kalau pusing atau laptop lemot.</p>
+            <div class="toggles">
+                <button type="button" class="tgl" id="cfg-calm" aria-pressed="false">Kurangi animasi: tidak</button>
+            </div>
+        </section>
+        <section class="slab">
+            <h2>Nama</h2>
+            <p class="dim">Muncul di sertifikat.</p>
+            <div class="ans-row">
+                <label for="cfg-name" class="vh">Nama pemain</label>
+                <input type="text" id="cfg-name" maxlength="40" autocomplete="name">
+                <button type="button" class="push is-small" id="cfg-name-save">Simpan</button>
+            </div>
+            <div class="note" id="cfg-name-note" aria-live="polite"></div>
+        </section>
+        <section class="slab">
+            <h2>Reset progres</h2>
+            <p class="dim">Hapus bintang, skor level, nilai kuis. Nama &amp; pengaturan tetap.</p>
+            <button type="button" class="push is-red" id="cfg-reset">Reset</button>
+            <div class="note" id="cfg-reset-note" aria-live="polite"></div>
+        </section>
+    </div>
+</main>
+<footer class="foot">VLAN BLOK v1.0 &middot; Ryan Ivan Pratama &middot; 2026</footer>
+<script src="../static/app.js"></script>
+<script src="../static/config.js"></script>
+</body>
+</html>

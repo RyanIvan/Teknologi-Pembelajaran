@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Level 4: Cat Port Switch - VLAN BLOK</title>
+<link rel="stylesheet" href="../static/main.css">
+</head>
+<body data-root="../">
+<header class="topbar">
+    <div class="topbar-in">
+        <a class="back-big" href="../page/map.html"></a>
+        <div class="topbar-title"><b>LVL 4 / Cat Port Switch</b><small>game baru</small></div>
+        <div class="topbar-tools">
+            <span class="meter" aria-label="Jumlah salah">SALAH <span id="miss-count">0</span></span>
+            <span class="meter" aria-label="Waktu" id="clock">00:00</span>
+            <button type="button" class="sq" id="hint-btn"></button>
+            <a class="sq home-btn" href="../index.html"></a>
+            <button type="button" class="sq" id="sound-btn"></button>
+        </div>
+    </div>
+</header>
+<main>
+    <section class="slab">
+        <span class="tag-strip">Level 4 / game baru</span>
+        <h1>Cat Port Switch</h1>
+        <p>Teknisi lama masang 8 kabel tanpa label. Tugasmu: <b>cat tiap port</b> sesuai VLAN perangkat di ujung kabel, terus uji pakai ping.</p>
+    </section>
+    <div class="split">
+        <section class="slab stick" aria-labelledby="board-t">
+            <h2 id="board-t" class="vh">Papan switch</h2>
+            <div class="paint" role="group" aria-label="Pilih kuas warna">
+                <button type="button" class="p-v10" data-paint-id="v10" aria-pressed="true">VLAN 10</button>
+                <button type="button" class="p-v20" data-paint-id="v20" aria-pressed="false">VLAN 20</button>
+                <button type="button" class="p-v30" data-paint-id="v30" aria-pressed="false">VLAN 30</button>
+                <button type="button" class="p-trunk" data-paint-id="trunk" aria-pressed="false">Trunk</button>
+            </div>
+            <div class="stage" style="margin-top:12px"><svg id="l4-svg" viewBox="0 0 720 380" role="group" aria-label="Switch 8 port dan perangkat yang tersambung"></svg></div>
+            <p class="dim" id="l4-info" aria-live="polite" style="margin:8px 0 0">Kuas: VLAN 10 Guru.</p>
+            <div class="note" id="l4-note" aria-live="polite"></div>
+        </section>
+        <div>
+            <section class="slab step" data-step="a">
+                <p class="lock-msg">TERKUNCI &mdash; beresin langkah sebelumnya dulu.</p>
+                <h2>A. Cat 8 port</h2>
+                <p>Pilih kuas, terus klik port RJ45 (<b>e1</b>&ndash;<b>e8</b>) di badan switch. Klik perangkat buat baca keterangannya. Port yang bener langsung nyala, kabelnya ikut berwarna.</p>
+            </section>
+            <section class="slab step" data-step="b">
+                <p class="lock-msg">TERKUNCI &mdash; beresin langkah sebelumnya dulu.</p>
+                <h2>B. Tebak hasil ping</h2>
+                <p>Tebak dulu. Kalau bener, animasi ping diputar di papan switch.</p>
+                <div id="l4-ping-q"></div>
+            </section>
+        </div>
+    </div>
+</main>
+<script src="../static/app.js"></script>
+<script src="../static/lvl-4.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Level 6: Dokter VLAN - VLAN BLOK</title>
+<link rel="stylesheet" href="../static/main.css">
+</head>
+<body data-root="../">
+<header class="topbar">
+    <div class="topbar-in">
+        <a class="back-big" href="../page/map.html"></a>
+        <div class="topbar-title"><b>LVL 6 / Dokter VLAN</b><small>game baru</small></div>
+        <div class="topbar-tools">
+            <span class="meter" aria-label="Jumlah salah">SALAH <span id="miss-count">0</span></span>
+            <span class="meter" aria-label="Waktu" id="clock">00:00</span>
+            <button type="button" class="sq" id="hint-btn"></button>
+            <a class="sq home-btn" href="../index.html"></a>
+            <button type="button" class="sq" id="sound-btn"></button>
+        </div>
+    </div>
+</header>
+<main>
+    <section class="slab">
+        <span class="tag-strip">Level 6 / game baru</span>
+        <h1>Dokter VLAN</h1>
+        <p>Lima router kelompok "sakit" setelah guru nyisipin gangguan. Kerja sesuai <b>SOP</b>: catat gejala, cek dari lapisan bawah ke atas, ubah satu hal, uji ulang, catat.</p>
+    </section>
+
+    <section class="slab step" data-step="a">
+        <p class="lock-msg">TERKUNCI &mdash; beresin langkah sebelumnya dulu.</p>
+        <h2>A. Susun SOP troubleshooting</h2>
+        <p>Seret 7 kartu ke urutan yang bener (1 paling awal). Di HP: ketuk kartu, terus ketuk nomornya.</p>
+        <div id="l6-sop"></div>
+        <div class="note" id="l6-note-a" aria-live="polite"></div>
+    </section>
+
+    <section class="slab step" data-step="b">
+        <p class="lock-msg">TERKUNCI &mdash; beresin langkah sebelumnya dulu.</p>
+        <h2>B. Rawat 5 pasien</h2>
+        <p>Baca gejalanya, tentukan penyebab, terus tulis perbaikannya. Lampu router jadi hijau kalau pasien sembuh.</p>
+        <div id="l6-cases"></div>
+    </section>
+</main>
+<script src="../static/app.js"></script>
+<script src="../static/lvl-6.js"></script>
+</body>
+</html>

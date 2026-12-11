@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peta Level - VLAN BLOK</title>
+<link rel="stylesheet" href="../static/main.css">
+</head>
+<body data-root="../">
+<header class="topbar">
+    <div class="topbar-in">
+        <a class="back-big" href="../index.html"></a>
+        <div class="topbar-title"><b>Peta level</b><small>6 level + kuis akhir</small></div>
+        <div class="topbar-tools">
+            <a class="sq home-btn" href="../index.html"></a>
+            <button type="button" class="sq" id="sound-btn"></button>
+        </div>
+    </div>
+</header>
+<main>
+    <section class="slab">
+        <h1>Peta level</h1>
+        <p>Beresin berurutan. Level yang udah beres boleh diulang buat ngejar 3 bintang.</p>
+        <div class="scorebox" aria-live="polite">
+            <div>Level beres<b id="sum-done">0/6</b></div>
+            <div>Bintang<b id="sum-stars">0/18</b></div>
+            <div>Skor level<b id="sum-score">0</b></div>
+            <div>Kuis<b id="sum-quiz">-</b></div>
+        </div>
+    </section>
+    <div class="board" id="board"></div>
+    <section class="slab" style="margin-top:28px">
+        <h2>Kuis &amp; hasil</h2>
+        <p id="quiz-state"></p>
+        <div class="row">
+            <a class="push is-blue" href="quiz.html" id="quiz-link">Kerjakan kuis</a>
+            <a class="push is-plain" href="score.html" id="score-link">Lihat hasil</a>
+        </div>
+    </section>
+</main>
+<footer class="foot">VLAN BLOK v1.0 &middot; Ryan Ivan Pratama &middot; 2026</footer>
+<script src="../static/app.js"></script>
+<script src="../static/map.js"></script>
+</body>
+</html>

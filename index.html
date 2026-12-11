@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VLAN BLOK - VLAN di MikroTik</title>
+<link rel="stylesheet" href="static/main.css">
+</head>
+<body data-root="">
+<header class="topbar">
+    <div class="topbar-in">
+        <div class="topbar-title"><b>VLAN BLOK</b><small>XI TKJ / VLAN pada MikroTik</small></div>
+        <div class="topbar-tools">
+            <button type="button" class="sq" id="sound-btn"></button>
+        </div>
+    </div>
+</header>
+<main>
+    <section class="slab">
+        <span class="tag-strip">media interaktif / pertemuan 5</span>
+        <h1>Satu switch, tiga jaringan</h1>
+        <p id="hello">Klik blok-blok di papan.</p>
+        <svg class="hero-svg" viewBox="0 0 760 300" role="group" aria-label="Papan: switch membagi VLAN 10, 20, 30 dan trunk">
+            <g stroke="#000" stroke-width="5" fill="none">
+                <path d="M300 120H200V60H130"/>
+                <path d="M300 150H130"/>
+                <path d="M300 180H200V240H130"/>
+                <path d="M460 150H610" stroke-dasharray="16 8"/>
+            </g>
+            <g class="blk" data-blk="10" tabindex="0" role="button" aria-label="Blok VLAN 10 guru">
+                <rect x="20" y="30" width="110" height="60" fill="#1d5fd1" stroke="#000" stroke-width="3"/>
+                <text x="75" y="57" text-anchor="middle" fill="#fff" font-family="Franklin Gothic Medium, Impact, sans-serif" font-size="20">VLAN 10</text>
+                <text x="75" y="78" text-anchor="middle" fill="#fff" font-size="13">GURU</text>
+            </g>
+            <g class="blk" data-blk="20" tabindex="0" role="button" aria-label="Blok VLAN 20 siswa">
+                <rect x="20" y="120" width="110" height="60" fill="#d62828" stroke="#000" stroke-width="3"/>
+                <text x="75" y="147" text-anchor="middle" fill="#fff" font-family="Franklin Gothic Medium, Impact, sans-serif" font-size="20">VLAN 20</text>
+                <text x="75" y="168" text-anchor="middle" fill="#fff" font-size="13">SISWA</text>
+            </g>
+            <g class="blk" data-blk="30" tabindex="0" role="button" aria-label="Blok VLAN 30 tamu">
+                <rect x="20" y="210" width="110" height="60" fill="#1d8a3a" stroke="#000" stroke-width="3"/>
+                <text x="75" y="237" text-anchor="middle" fill="#fff" font-family="Franklin Gothic Medium, Impact, sans-serif" font-size="20">VLAN 30</text>
+                <text x="75" y="258" text-anchor="middle" fill="#fff" font-size="13">TAMU</text>
+            </g>
+            <g class="blk" data-blk="trunk" tabindex="0" role="button" aria-label="Blok trunk ke router">
+                <rect x="610" y="110" width="130" height="80" fill="#ffd23f" stroke="#000" stroke-width="3"/>
+                <text x="675" y="146" text-anchor="middle" font-family="Franklin Gothic Medium, Impact, sans-serif" font-size="22">TRUNK</text>
+                <text x="675" y="170" text-anchor="middle" font-size="13">tag 802.1Q</text>
+            </g>
+            <g class="blk" data-blk="sw" tabindex="0" role="button" aria-label="Switch, klik untuk kirim paket">
+                <rect x="300" y="95" width="160" height="110" fill="#000"/>
+                <g fill="#fff" stroke="#000" stroke-width="2">
+                    <rect x="315" y="160" width="22" height="20"/><rect x="343" y="160" width="22" height="20"/><rect x="371" y="160" width="22" height="20"/><rect x="399" y="160" width="22" height="20"/><rect x="427" y="160" width="22" height="20"/>
+                </g>
+                <text x="380" y="140" text-anchor="middle" fill="#ffd23f" font-family="Franklin Gothic Medium, Impact, sans-serif" font-size="24">SWITCH</text>
+            </g>
+            <g id="hero-pkts"></g>
+        </svg>
+        <p class="dim" id="blk-info" aria-live="polite">Satu switch fisik dibagi jadi beberapa VLAN.</p>
+    </section>
+
+    <nav aria-label="Menu utama">
+        <div class="tiles">
+            <a class="tile c-yellow" href="page/map.html" id="go-play">
+                <b id="play-word">Mulai</b><span>Peta 6 level</span>
+            </a>
+            <a class="tile" href="page/guide.html" id="go-guide"><b>Petunjuk</b><span>Cara main, bintang</span></a>
+            <a class="tile c-red" href="page/learn.html" id="go-learn"><b>Materi</b><span>Konsep sampai SOP</span></a>
+            <a class="tile c-green" href="page/config.html" id="go-config"><b>Pengaturan</b><span>Suara, animasi, reset</span></a>
+            <a class="tile c-white" href="page/credit.html" id="go-credit"><b>Tentang</b><span>Tujuan &amp; pembuat</span></a>
+            <a class="tile c-black" href="page/score.html" id="go-score"><b>Hasil</b><span id="score-mini">Sertifikat</span></a>
+        </div>
+    </nav>
+</main>
+<footer class="foot">VLAN BLOK v1.0 &middot; Ryan Ivan Pratama &middot; 2026</footer>
+<script src="static/app.js"></script>
+<script src="static/home.js"></script>
+</body>
+</html>

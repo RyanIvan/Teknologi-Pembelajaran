@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Level 3: Winbox Bridge VLAN - VLAN BLOK</title>
+<link rel="stylesheet" href="../static/main.css">
+</head>
+<body data-root="../">
+<header class="topbar">
+    <div class="topbar-in">
+        <a class="back-big" href="../page/map.html"></a>
+        <div class="topbar-title"><b>LVL 3 / Winbox Bridge VLAN</b><small>adaptasi Misi 3</small></div>
+        <div class="topbar-tools">
+            <span class="meter" aria-label="Jumlah salah">SALAH <span id="miss-count">0</span></span>
+            <span class="meter" aria-label="Waktu" id="clock">00:00</span>
+            <button type="button" class="sq" id="hint-btn"></button>
+            <a class="sq home-btn" href="../index.html"></a>
+            <button type="button" class="sq" id="sound-btn"></button>
+        </div>
+    </div>
+</header>
+<main>
+    <section class="slab">
+        <span class="tag-strip">Level 3 / adaptasi Misi 3</span>
+        <h1>Winbox Bridge VLAN</h1>
+        <p>Router kelompokmu (RouterOS v7) udah punya <b>bridge1</b> isi ether2&ndash;ether5. Atur VLAN-nya lewat Winbox tiruan ini, urutannya sama kayak praktik.</p>
+        <div class="scroll-x">
+            <table class="grid-tbl">
+                <thead><tr><th>Port</th><th>Nyambung ke</th><th>Rancangan</th></tr></thead>
+                <tbody>
+                    <tr><td>ether2</td><td>PC1 Guru</td><td><span class="vlan-chip v10">VLAN 10</span> access</td></tr>
+                    <tr><td>ether3</td><td>PC2 Siswa</td><td><span class="vlan-chip v20">VLAN 20</span> access</td></tr>
+                    <tr><td>ether4</td><td>Router kelompok lain</td><td><span class="vlan-chip trunk">TRUNK</span> VLAN 10, 20, 30</td></tr>
+                    <tr><td>ether5</td><td>AP WiFi tamu</td><td><span class="vlan-chip v30">VLAN 30</span> access</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="slab step" data-step="a">
+        <p class="lock-msg">TERKUNCI &mdash; beresin langkah sebelumnya dulu.</p>
+        <h2>A. Bridge &gt; Ports (PVID &amp; frame types)</h2>
+        <div class="wbox">
+            <div class="wbox-bar">Bridge &rsaquo; Ports</div>
+            <div class="wbox-in">
+                <div class="port-grid" id="l3-ports"></div>
+                <div class="row"><button type="button" class="push is-plain is-small" id="l3-apply-ports">Apply</button></div>
+                <div class="note" id="l3-note-a" aria-live="polite"></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="slab step" data-step="b">
+        <p class="lock-msg">TERKUNCI &mdash; beresin langkah sebelumnya dulu.</p>
+        <h2>B. Bridge &gt; VLANs (tagged / untagged)</h2>
+        <p>Klik sel buat ganti: kosong &gt; <b>T</b> (tagged) &gt; <b>U</b> (untagged) &gt; kosong.</p>
+        <div class="wbox">
+            <div class="wbox-bar">Bridge &rsaquo; VLANs</div>
+            <div class="wbox-in">
+                <div class="scroll-x"><table class="mx" id="l3-matrix"></table></div>
+                <div class="row"><button type="button" class="push is-plain is-small" id="l3-apply-vlans">Apply</button></div>
+                <div class="note" id="l3-note-b" aria-live="polite"></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="slab step" data-step="c">
+        <p class="lock-msg">TERKUNCI &mdash; beresin langkah sebelumnya dulu.</p>
+        <h2>C. Nyalakan VLAN filtering dengan aman</h2>
+        <p>Aturan PVID &amp; tabel VLAN baru jalan setelah <b>VLAN Filtering</b> dicentang. Lakukan dengan urutan yang aman.</p>
+        <div class="wbox">
+            <div class="wbox-bar">Interface &lt;bridge1&gt;</div>
+            <div class="wbox-in">
+                <div class="row" style="margin-top:0">
+                    <button type="button" class="tgl" id="l3-safe" aria-pressed="false">Safe Mode</button>
+                    <span class="lamp" id="l3-lamp">Safe Mode mati</span>
+                </div>
+                <p style="margin-top:12px"><label for="l3-filter"><input type="checkbox" id="l3-filter" style="width:22px;height:22px;vertical-align:-5px"> VLAN Filtering</label></p>
+                <div class="row"><button type="button" class="push is-plain is-small" id="l3-apply-filter">Apply</button></div>
+                <div class="note" id="l3-note-c" aria-live="polite"></div>
+                <pre class="term" id="l3-test" hidden></pre>
+            </div>
+        </div>
+    </section>
+
+    <section class="slab step" data-step="d">
+        <p class="lock-msg">TERKUNCI &mdash; beresin langkah sebelumnya dulu.</p>
+        <h2>D. Versi terminal</h2>
+        <p>Kelompok reguler pakai Kartu Panduan B (perintah terminal). Tulis perintahnya.</p>
+        <div id="l3-cli"></div>
+    </section>
+</main>
+<script src="../static/app.js"></script>
+<script src="../static/lvl-3.js"></script>
+</body>
+</html>

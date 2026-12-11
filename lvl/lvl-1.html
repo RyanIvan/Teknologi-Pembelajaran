@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Level 1: Pecah Broadcast - VLAN BLOK</title>
+<link rel="stylesheet" href="../static/main.css">
+</head>
+<body data-root="../">
+<header class="topbar">
+    <div class="topbar-in">
+        <a class="back-big" href="../page/map.html"></a>
+        <div class="topbar-title"><b>LVL 1 / Pecah Broadcast</b><small>adaptasi Misi 1</small></div>
+        <div class="topbar-tools">
+            <span class="meter" aria-label="Jumlah salah">SALAH <span id="miss-count">0</span></span>
+            <span class="meter" aria-label="Waktu" id="clock">00:00</span>
+            <button type="button" class="sq" id="hint-btn"></button>
+            <a class="sq home-btn" href="../index.html"></a>
+            <button type="button" class="sq" id="sound-btn"></button>
+        </div>
+    </div>
+</header>
+<main>
+    <section class="slab">
+        <span class="tag-strip">Level 1 / adaptasi Misi 1</span>
+        <h1>Pecah Broadcast</h1>
+        <p>Satu switch lab dipakai PC guru, printer, PC siswa, dan laptop tamu. Tanpa VLAN, broadcast dari satu PC nyampe ke semua. Buktiin apa yang berubah setelah ada VLAN.</p>
+    </section>
+
+    <section class="slab step" data-step="a">
+        <p class="lock-msg">TERKUNCI &mdash; beresin langkah sebelumnya dulu.</p>
+        <h2>A. Siapa yang nerima broadcast?</h2>
+        <p>Pilih mode, terus <b>klik PC mana aja</b> di gambar buat kirim broadcast. Yang kedip hijau = penerima. Pakai percobaan ini buat jawab 4 ronde.</p>
+        <div class="toggles" role="group" aria-label="Mode switch">
+            <button type="button" class="tgl" id="l1-flat" aria-pressed="true">Tanpa VLAN</button>
+            <button type="button" class="tgl" id="l1-vlan" aria-pressed="false">Pakai VLAN</button>
+        </div>
+        <div class="stage" style="margin-top:12px"><svg id="l1-svg" viewBox="0 0 720 320" role="group" aria-label="Switch dengan enam perangkat. Klik perangkat untuk kirim broadcast."></svg></div>
+        <p class="dim" id="l1-info" aria-live="polite">Tanpa VLAN: semua satu broadcast domain.</p>
+        <div class="qbox" id="l1-round"></div>
+    </section>
+
+    <section class="slab step" data-step="b">
+        <p class="lock-msg">TERKUNCI &mdash; beresin langkah sebelumnya dulu.</p>
+        <h2>B. Perjalanan frame bertag</h2>
+        <p>Dua switch disambung kabel <b>trunk</b> (ether4). Siswa A di lantai 1 kirim data ke Siswa B di lantai 2. Putar animasinya, terus jawab 6 soal.</p>
+        <div class="stage"><svg id="l1-tag-svg" viewBox="0 0 720 300" role="group" aria-label="Dua switch disambung trunk"></svg></div>
+        <div class="row">
+            <button type="button" class="push is-plain is-small" id="l1-play-s">Putar: Siswa A &gt; Siswa B</button>
+            <button type="button" class="push is-plain is-small" id="l1-play-g">Putar: Guru A &gt; Guru B</button>
+        </div>
+        <p class="dim" id="l1-tag-info" aria-live="polite"></p>
+        <div id="l1-tag-q"></div>
+    </section>
+
+    <section class="slab step" data-step="c">
+        <p class="lock-msg">TERKUNCI &mdash; beresin langkah sebelumnya dulu.</p>
+        <h2>C. Kilat konsep</h2>
+        <p>Tiga soal cepat.</p>
+        <div id="l1-concept-q"></div>
+    </section>
+</main>
+<script src="../static/app.js"></script>
+<script src="../static/lvl-1.js"></script>
+</body>
+</html>

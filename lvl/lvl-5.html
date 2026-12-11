@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Level 5: Kurir Inter-VLAN - VLAN BLOK</title>
+<link rel="stylesheet" href="../static/main.css">
+</head>
+<body data-root="../">
+<header class="topbar">
+    <div class="topbar-in">
+        <a class="back-big" href="../page/map.html"></a>
+        <div class="topbar-title"><b>LVL 5 / Kurir Inter-VLAN</b><small>game baru</small></div>
+        <div class="topbar-tools">
+            <span class="meter" aria-label="Jumlah salah">SALAH <span id="miss-count">0</span></span>
+            <span class="meter" aria-label="Waktu" id="clock">00:00</span>
+            <button type="button" class="sq" id="hint-btn"></button>
+            <a class="sq home-btn" href="../index.html"></a>
+            <button type="button" class="sq" id="sound-btn"></button>
+        </div>
+    </div>
+</header>
+<main>
+    <section class="slab">
+        <span class="tag-strip">Level 5 / game baru</span>
+        <h1>Kurir Inter-VLAN</h1>
+        <p>Kamu kurir paket di jaringan sekolah. Antar tiap paket <b>hop demi hop</b>: klik perangkat berikutnya yang harus dilewati. Perhatiin label tag yang berubah tiap ruas.</p>
+    </section>
+
+    <section class="slab step" data-step="a">
+        <p class="lock-msg">TERKUNCI &mdash; beresin langkah sebelumnya dulu.</p>
+        <h2>A. Antar 4 paket</h2>
+        <div class="courier">
+            <div class="stage"><svg id="l5-svg" viewBox="0 0 720 400" role="group" aria-label="Topologi: internet, router, switch, dan lima perangkat"></svg></div>
+            <div>
+                <div class="qbox" style="margin:0">
+                    <p class="qtext" id="l5-round-title"></p>
+                    <p id="l5-round-desc"></p>
+                    <p class="dim" style="margin-bottom:4px">Jejak hop:</p>
+                    <ol id="l5-trail" style="font:.88rem var(--code);margin-top:0"></ol>
+                    <div class="row" id="l5-drop-row" hidden><button type="button" class="push is-red is-small" id="l5-drop">Router: drop paket</button></div>
+                    <div class="note" id="l5-note" aria-live="polite"></div>
+                </div>
+                <div id="l5-round-q"></div>
+                <div class="row"><button type="button" class="push" id="l5-next" hidden>Paket berikutnya</button></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="slab step" data-step="b">
+        <p class="lock-msg">TERKUNCI &mdash; beresin langkah sebelumnya dulu.</p>
+        <h2>B. Catatan gateway</h2>
+        <p>Lengkapi catatan teknisi ini sesuai pola konfigurasi praktik.</p>
+        <div id="l5-cli"></div>
+    </section>
+</main>
+<script src="../static/app.js"></script>
+<script src="../static/lvl-5.js"></script>
+</body>
+</html>

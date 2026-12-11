@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Petunjuk - VLAN BLOK</title>
+<link rel="stylesheet" href="../static/main.css">
+</head>
+<body data-root="../">
+<header class="topbar">
+    <div class="topbar-in">
+        <a class="back-big" href="../index.html"></a>
+        <div class="topbar-title"><b>Petunjuk</b><small>VLAN BLOK</small></div>
+        <div class="topbar-tools">
+            <a class="sq home-btn" href="../index.html"></a>
+            <button type="button" class="sq" id="sound-btn"></button>
+        </div>
+    </div>
+</header>
+<main>
+    <section class="slab">
+        <h1>Cara main</h1>
+        <ol>
+            <li>Isi nama di beranda (sekali aja, buat sertifikat).</li>
+            <li>Kalau belum yakin, baca <a href="learn.html">Materi</a> dulu.</li>
+            <li>Buka <b>Peta level</b>. Level berikutnya kebuka kalau level sebelumnya beres.</li>
+            <li>Tiap level ada layar target. Klik <b>Mulai</b>, kerjakan langkah A, B, dst. berurutan.</li>
+            <li>Habis 6 level, kerjakan <b>Kuis akhir</b> (10 PG + 5 isian).</li>
+            <li>Buka <b>Hasil</b> buat lihat rekap dan cetak sertifikat.</li>
+        </ol>
+    </section>
+
+    <section class="slab">
+        <h2>Arti ikon &amp; warna</h2>
+        <div class="scroll-x">
+            <table class="grid-tbl">
+                <thead><tr><th>Ikon</th><th>Artinya</th></tr></thead>
+                <tbody>
+                    <tr><td><span class="stars"><i class="on"></i></span> bintang</td><td>Nilai level, 1 sampai 3.</td></tr>
+                    <tr><td id="ico-lock"></td><td>Level masih terkunci.</td></tr>
+                    <tr><td id="ico-hint"></td><td>Bantuan: petunjuk langkah yang lagi dikerjain (bintang -1).</td></tr>
+                    <tr><td id="ico-back"></td><td>Tombol kembali besar di kiri atas, ada di semua halaman.</td></tr>
+                    <tr><td id="ico-sound"></td><td>Suara nyala/mati.</td></tr>
+                    <tr><td><span class="vlan-chip v10">VLAN 10</span></td><td>GURU, 192.168.10.0/24</td></tr>
+                    <tr><td><span class="vlan-chip v20">VLAN 20</span></td><td>SISWA, 192.168.20.0/24</td></tr>
+                    <tr><td><span class="vlan-chip v30">VLAN 30</span></td><td>TAMU, 192.168.30.0/24</td></tr>
+                    <tr><td><span class="vlan-chip trunk">TRUNK</span></td><td>Bawa banyak VLAN, frame bertag 802.1Q</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="slab">
+        <h2>Bintang &amp; skor</h2>
+        <div class="cols">
+            <div>
+                <h3>Bintang (maks 3)</h3>
+                <ul>
+                    <li>Salah 3x atau lebih: -1 bintang.</li>
+                    <li>Salah 6x atau lebih: -1 lagi.</li>
+                    <li>Pakai Bantuan: -1.</li>
+                    <li>Kalau level beres minimal dapat 1.</li>
+                </ul>
+            </div>
+            <div>
+                <h3>Skor (maks 100)</h3>
+                <ul>
+                    <li>100 - 5 tiap salah - 10 tiap bantuan.</li>
+                    <li>Lewat target waktu: -1 tiap 15 detik (maks -10).</li>
+                    <li>Paling kecil 40. Yang disimpan skor terbaik.</li>
+                    <li>Predikat sertifikat = rata-rata skor level dan nilai kuis.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="slab">
+        <h2>Kontrol</h2>
+        <div class="cols">
+            <div><h3>Seret</h3><p>Seret kartu ke kotak. Benar = nempel, salah = balik ke baki.</p></div>
+            <div><h3>Ketuk</h3><p>Di HP: ketuk kartu (jadi kuning), lalu ketuk kotaknya.</p></div>
+            <div><h3>Keyboard</h3><p><kbd>Tab</kbd> ke kartu, <kbd>Enter</kbd>, <kbd>Tab</kbd> ke judul kotak, <kbd>Enter</kbd>. <kbd>Esc</kbd> batal.</p></div>
+            <div><h3>Gambar</h3><p>PC, switch, router, port di gambar bisa diklik: kedip, kirim paket, ganti warna.</p></div>
+        </div>
+        <div class="row"><a class="push" href="map.html">Ke peta level</a></div>
+    </section>
+</main>
+<footer class="foot">VLAN BLOK v1.0 &middot; Ryan Ivan Pratama &middot; 2026</footer>
+<script src="../static/app.js"></script>
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const put = (sel, svg, txt) => { $(sel).innerHTML = "<span class=\"sq\" aria-hidden=\"true\">" + svg + "</span> " + txt; };
+        put("#ico-lock", ICON.lock, "gembok");
+        put("#ico-hint", ICON.hint, "bantuan");
+        put("#ico-back", ICON.back, "kembali");
+        put("#ico-sound", ICON.soundOn, "suara");
+    });
+</script>
+</body>
+</html>

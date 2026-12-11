@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Materi - VLAN BLOK</title>
+<link rel="stylesheet" href="../static/main.css">
+</head>
+<body data-root="../">
+<header class="topbar">
+    <div class="topbar-in">
+        <a class="back-big" href="../index.html"></a>
+        <div class="topbar-title"><b>Materi</b><small>VLAN pada MikroTik (RouterOS v7)</small></div>
+        <div class="topbar-tools">
+            <a class="sq home-btn" href="../index.html"></a>
+            <button type="button" class="sq" id="sound-btn"></button>
+        </div>
+    </div>
+</header>
+<main>
+    <section class="slab">
+        <span class="tag-strip">Materi &middot; Pertemuan 5</span>
+        <h1>Materi VLAN</h1>
+        <p>Kasus: PC guru, lab siswa, dan WiFi tamu masih satu jaringan. Siswa bisa lihat folder guru, broadcast bikin lemot. Solusinya: <b>pisah</b> pakai VLAN, <b>tandai</b> frame di trunk, <b>sambung</b> lagi lewat router.</p>
+        <div class="tabs" role="tablist" aria-label="Bagian materi">
+            <button role="tab" id="tab-1" aria-controls="pn-1" aria-selected="true">1. Konsep</button>
+            <button role="tab" id="tab-2" aria-controls="pn-2" aria-selected="false" tabindex="-1">2. Istilah</button>
+            <button role="tab" id="tab-3" aria-controls="pn-3" aria-selected="false" tabindex="-1">3. Frame bertag</button>
+            <button role="tab" id="tab-4" aria-controls="pn-4" aria-selected="false" tabindex="-1">4. Konfigurasi</button>
+            <button role="tab" id="tab-5" aria-controls="pn-5" aria-selected="false" tabindex="-1">5. Routing &amp; SOP</button>
+        </div>
+
+        <div role="tabpanel" id="pn-1" aria-labelledby="tab-1">
+            <div class="cols">
+                <div>
+                    <h2>Broadcast domain dan VLAN</h2>
+                    <p>Switch meneruskan <b>broadcast</b> ke semua port. Semua perangkat yang tersambung berada dalam satu <b>broadcast domain</b>: makin banyak perangkat, makin banyak broadcast, dan semua bisa saling melihat.</p>
+                    <p><b>VLAN (Virtual LAN)</b> membagi satu switch fisik menjadi beberapa jaringan logis. Setiap VLAN adalah broadcast domain sendiri, jadi sekolah tidak perlu membeli switch terpisah untuk tiap ruangan.</p>
+                    <p class="dim">Analogi gedung bertingkat: <b>lantai</b> = VLAN, <b>lift</b> yang melayani semua lantai = trunk, <b>resepsionis</b> yang mengantar tamu antar-lantai = router.</p>
+                </div>
+                <div>
+                    <div class="toggles" role="group" aria-label="Mode diagram">
+                        <button type="button" class="tgl" id="mode-flat" aria-pressed="true">Tanpa VLAN</button>
+                        <button type="button" class="tgl" id="mode-vlan" aria-pressed="false">Dengan VLAN</button>
+                        <button type="button" class="tgl" id="mode-send">Kirim broadcast</button>
+                    </div>
+                    <div class="stage" style="margin-top:10px"><svg id="bc-svg" viewBox="0 0 400 230" role="group" aria-label="Diagram switch dengan empat PC, klik PC buat kirim broadcast"></svg></div>
+                    <p class="dim" id="bc-info" aria-live="polite">Mode tanpa VLAN: keempat PC satu broadcast domain.</p>
+                </div>
+            </div>
+        </div>
+
+        <div role="tabpanel" id="pn-2" aria-labelledby="tab-2" hidden>
+            <h2>Istilah penting</h2>
+            <p class="dim">Ketuk kartu untuk membaliknya.</p>
+            <div class="flips" id="term-grid"></div>
+        </div>
+
+        <div role="tabpanel" id="pn-3" aria-labelledby="tab-3" hidden>
+            <h2>Tag IEEE 802.1Q di dalam frame</h2>
+            <p>Saat frame melewati <b>trunk</b>, switch menyisipkan <b>tag 4 byte</b> di antara alamat MAC asal dan kolom Type. Di dalam tag ada <b>VLAN ID 12 bit</b> (1&ndash;4094 bisa dipakai). Port <b>access</b> melepas tag sebelum frame sampai ke PC, karena PC tidak mengenal tag.</p>
+            <div class="toggles">
+                <button type="button" class="tgl" id="tag-btn" aria-pressed="false">Sisipkan tag VLAN 20</button>
+            </div>
+            <div class="stage" style="margin-top:10px"><svg id="frame-svg" viewBox="0 0 640 170" role="img" aria-label="Susunan frame Ethernet"></svg></div>
+            <p id="frame-info" class="dim" aria-live="polite">Frame biasa (untagged), seperti yang dikirim PC ke port access.</p>
+        </div>
+
+        <div role="tabpanel" id="pn-4" aria-labelledby="tab-4" hidden>
+            <h2>Langkah konfigurasi (RouterOS v7)</h2>
+            <p>Pada MikroTik, VLAN dibuat dengan <b>bridge VLAN filtering</b>: semua port masuk satu bridge, lalu tabel Bridge VLAN menentukan port mana yang <b>tagged</b> dan <b>untagged</b>. <b>bridge1 sendiri dimasukkan sebagai tagged</b> agar router bisa menjadi gateway setiap VLAN.</p>
+            <div class="scroll-x" style="margin-bottom:12px">
+                <table class="grid-tbl">
+                    <thead><tr><th>Interface</th><th>Peran</th><th>VLAN</th><th>Alamat IP</th></tr></thead>
+                    <tbody>
+                        <tr><td>ether1</td><td>WAN ke R-ISP</td><td>&mdash;</td><td>DHCP client</td></tr>
+                        <tr><td>ether2</td><td>Port access (PC1 Guru)</td><td>10 (untagged)</td><td>&mdash;</td></tr>
+                        <tr><td>ether3</td><td>Port access (PC2 Siswa)</td><td>20 (untagged)</td><td>&mdash;</td></tr>
+                        <tr><td>ether4</td><td>Port trunk (ke kelompok lain)</td><td>10, 20 (tagged)</td><td>&mdash;</td></tr>
+                        <tr><td>vlan10-guru</td><td>Gateway VLAN 10</td><td>10</td><td>192.168.10.1/24</td></tr>
+                        <tr><td>vlan20-siswa</td><td>Gateway VLAN 20</td><td>20</td><td>192.168.20.1/24</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="acc">
+                <details open><summary>1. Internet dari R-ISP</summary><div class="acc-in"><pre class="term">/ip dhcp-client add interface=ether1
+/ip firewall nat add chain=srcnat out-interface=ether1 action=masquerade</pre></div></details>
+                <details><summary>2. Bridge dan port (vlan-filtering masih mati)</summary><div class="acc-in"><pre class="term">/interface bridge add name=bridge1 vlan-filtering=no
+/interface bridge port
+add bridge=bridge1 interface=ether2 pvid=10 frame-types=admit-only-untagged-and-priority-tagged
+add bridge=bridge1 interface=ether3 pvid=20 frame-types=admit-only-untagged-and-priority-tagged
+add bridge=bridge1 interface=ether4 frame-types=admit-only-vlan-tagged</pre><p>PVID = VLAN untuk frame <b>tanpa tag</b> yang masuk port. Port ke PC: <i>admit only untagged and priority tagged</i>. Port trunk: <i>admit only VLAN tagged</i>.</p></div></details>
+                <details><summary>3. Tabel Bridge VLAN</summary><div class="acc-in"><pre class="term">/interface bridge vlan
+add bridge=bridge1 vlan-ids=10 tagged=bridge1,ether4 untagged=ether2
+add bridge=bridge1 vlan-ids=20 tagged=bridge1,ether4 untagged=ether3</pre></div></details>
+                <details><summary>4. Interface VLAN dan IP gateway</summary><div class="acc-in"><pre class="term">/interface vlan
+add name=vlan10-guru interface=bridge1 vlan-id=10
+add name=vlan20-siswa interface=bridge1 vlan-id=20
+/ip address
+add address=192.168.10.1/24 interface=vlan10-guru
+add address=192.168.20.1/24 interface=vlan20-siswa</pre></div></details>
+                <details><summary>5. DHCP server per VLAN</summary><div class="acc-in"><pre class="term">/ip pool
+add name=pool-guru ranges=192.168.10.11-192.168.10.100
+add name=pool-siswa ranges=192.168.20.11-192.168.20.200
+/ip dhcp-server
+add name=dhcp-guru interface=vlan10-guru address-pool=pool-guru
+add name=dhcp-siswa interface=vlan20-siswa address-pool=pool-siswa
+/ip dhcp-server network
+add address=192.168.10.0/24 gateway=192.168.10.1 dns-server=8.8.8.8
+add address=192.168.20.0/24 gateway=192.168.20.1 dns-server=8.8.8.8</pre></div></details>
+                <details><summary>6. Terakhir: aktifkan VLAN filtering (pakai Safe Mode)</summary><div class="acc-in"><pre class="term">/interface bridge set bridge1 vlan-filtering=yes</pre><p>Aktifkan <b>Safe Mode</b> di Winbox dulu. Kalau akses ke router hilang, Safe Mode membatalkan perubahan otomatis.</p></div></details>
+                <details><summary>7. Pemeriksaan</summary><div class="acc-in"><pre class="term">/interface bridge vlan print
+/interface bridge host print
+/ip dhcp-server lease print</pre><p>Di Winbox: Bridge &gt; Bridge, tab Ports (PVID, Frame Types), tab VLANs (Tagged, Untagged), Interfaces &gt; VLAN, IP &gt; Addresses, IP &gt; DHCP Server.</p></div></details>
+            </div>
+        </div>
+
+        <div role="tabpanel" id="pn-5" aria-labelledby="tab-5" hidden>
+            <div class="cols">
+                <div>
+                    <h2>Inter-VLAN routing</h2>
+                    <p>PC di VLAN berbeda berada di jaringan berbeda, jadi tidak bisa saling ping tanpa router. Router menghubungkan VLAN lewat <b>interface VLAN yang diberi IP</b> (gateway). PC VLAN 20 mengirim paket ke gatewaynya, <code>192.168.20.1</code>, lalu router meneruskannya ke <code>vlan10-guru</code>.</p>
+                    <p>Setelah di-routing, semua VLAN bisa saling terhubung. Untuk membatasi, pakai <b>firewall filter pada chain forward</b>:</p>
+                    <pre class="term">/ip firewall filter
+add chain=forward connection-state=established,related action=accept
+add chain=forward in-interface=vlan20-siswa dst-address=192.168.10.5 action=accept
+add chain=forward in-interface=vlan20-siswa out-interface=vlan10-guru action=drop</pre>
+                </div>
+                <div>
+                    <h2>SOP perbaikan (troubleshooting)</h2>
+                    <ol>
+                        <li>Catat gejala.</li>
+                        <li>Periksa dari lapisan bawah ke atas: kabel dan link &rarr; port bridge dan PVID &rarr; tabel Bridge VLAN &rarr; interface VLAN, IP, dan DHCP server &rarr; NAT/firewall.</li>
+                        <li>Ubah satu hal setiap kali.</li>
+                        <li>Uji ulang.</li>
+                        <li>Dokumentasikan penyebab dan solusi.</li>
+                    </ol>
+                    <div class="acc">
+                        <details><summary>Gejala: PC dapat IP dari VLAN yang salah</summary><div class="acc-in">Penyebab: PVID port salah. Periksa Bridge &gt; Ports, sesuaikan PVID dengan rancangan.</div></details>
+                        <details><summary>Gejala: PC dapat 169.254.x.x</summary><div class="acc-in">PC gagal mendapat IP dari DHCP (APIPA). Penyebab: bridge1 belum tagged, DHCP server di interface yang salah, atau kabel di port yang salah.</div></details>
+                        <details><summary>Gejala: antar-VLAN bisa, internet tidak</summary><div class="acc-in">NAT masquerade (out-interface=ether1) atau DHCP client ether1 bermasalah.</div></details>
+                        <details><summary>Miskonsepsi: "VLAN otomatis aman"</summary><div class="acc-in">VLAN memisahkan broadcast domain, tetapi setelah inter-VLAN routing semua VLAN bisa saling terhubung. Pembatasan tetap butuh firewall.</div></details>
+                        <details><summary>Miskonsepsi: "Trunk itu kabel khusus"</summary><div class="acc-in">Trunk memakai kabel UTP biasa. Bedanya, port mengirim frame dengan tag VLAN.</div></details>
+                        <details><summary>Miskonsepsi: "Bridge sama dengan router"</summary><div class="acc-in">Bridge bekerja di lapisan 2 (seperti switch). Routing antar-VLAN dilakukan interface VLAN yang diberi IP.</div></details>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <div class="row"><a class="push" href="map.html">Gas ke peta level</a></div>
+</main>
+
+<footer class="foot">VLAN BLOK v1.0 &middot; Ryan Ivan Pratama &middot; 2026</footer>
+<script src="../static/app.js"></script>
+<script src="../static/learn.js"></script>
+</body>
+</html>

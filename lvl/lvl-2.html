@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Level 2: Sortir Port &amp; IP - VLAN BLOK</title>
+<link rel="stylesheet" href="../static/main.css">
+</head>
+<body data-root="../">
+<header class="topbar">
+    <div class="topbar-in">
+        <a class="back-big" href="../page/map.html"></a>
+        <div class="topbar-title"><b>LVL 2 / Sortir Port &amp; IP</b><small>adaptasi Misi 1 &amp; 2</small></div>
+        <div class="topbar-tools">
+            <span class="meter" aria-label="Jumlah salah">SALAH <span id="miss-count">0</span></span>
+            <span class="meter" aria-label="Waktu" id="clock">00:00</span>
+            <button type="button" class="sq" id="hint-btn"></button>
+            <a class="sq home-btn" href="../index.html"></a>
+            <button type="button" class="sq" id="sound-btn"></button>
+        </div>
+    </div>
+</header>
+<main>
+    <section class="slab">
+        <span class="tag-strip">Level 2 / adaptasi Misi 1 &amp; 2</span>
+        <h1>Sortir Port &amp; IP</h1>
+        <p>Rancangan jaringan sekolah: <span class="vlan-chip v10">VLAN 10 GURU</span> <span class="vlan-chip v20">VLAN 20 SISWA</span> <span class="vlan-chip v30">VLAN 30 TAMU</span>. Kabel ke router &amp; antar-switch bawa beberapa VLAN sekaligus.</p>
+    </section>
+
+    <section class="slab step" data-step="a">
+        <p class="lock-msg">TERKUNCI &mdash; beresin langkah sebelumnya dulu.</p>
+        <h2>A. Access atau trunk?</h2>
+        <p>Switch utama punya 8 port. Seret tiap kartu port ke kotak yang pas. Di HP: ketuk kartu, terus ketuk kotaknya.</p>
+        <div id="l2-port-dd"></div>
+        <div class="note" id="l2-note-a" aria-live="polite"></div>
+    </section>
+
+    <section class="slab step" data-step="b">
+        <p class="lock-msg">TERKUNCI &mdash; beresin langkah sebelumnya dulu.</p>
+        <h2>B. Tebak VLAN dari IP</h2>
+        <p>Tiap VLAN pakai network /24 sendiri. Kelompokkan 10 IP ini. Awas yang mirip!</p>
+        <div id="l2-ip-dd"></div>
+        <div class="note" id="l2-note-b" aria-live="polite"></div>
+    </section>
+</main>
+<script src="../static/app.js"></script>
+<script src="../static/lvl-2.js"></script>
+</body>
+</html>

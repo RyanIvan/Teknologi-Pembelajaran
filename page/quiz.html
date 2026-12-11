@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kuis - VLAN BLOK</title>
+<link rel="stylesheet" href="../static/main.css">
+</head>
+<body data-root="../">
+<header class="topbar">
+    <div class="topbar-in">
+        <a class="back-big" href="map.html"></a>
+        <div class="topbar-title"><b>Kuis akhir</b><small>10 PG + 5 isian</small></div>
+        <div class="topbar-tools">
+            <a class="sq home-btn" href="../index.html"></a>
+            <button type="button" class="sq" id="sound-btn"></button>
+        </div>
+    </div>
+</header>
+<main>
+    <section class="slab">
+        <h1>Kuis akhir</h1>
+        <div id="quiz-locked" hidden>
+            <p id="quiz-locked-msg"></p>
+            <div class="row"><a class="push" href="map.html">Ke peta level</a></div>
+        </div>
+        <div id="quiz-intro" hidden>
+            <p>10 soal PG + 5 isian, diambil acak dari bank soal. Urutan soal &amp; pilihan juga diacak.</p>
+            <ul>
+                <li>PG: klik satu jawaban, boleh diganti sebelum dikumpulin.</li>
+                <li>Isian: huruf besar/kecil &amp; spasi gak ngaruh.</li>
+                <li>Pembahasan muncul setelah klik <b>Kumpulkan</b>.</li>
+            </ul>
+            <div class="row"><button type="button" class="push" id="quiz-start">Mulai kuis</button></div>
+        </div>
+    </section>
+
+    <form id="quiz-form" hidden novalidate>
+        <section class="slab">
+            <h2>A. Pilihan ganda</h2>
+            <div id="quiz-mcq"></div>
+        </section>
+        <section class="slab">
+            <h2>B. Isian singkat</h2>
+            <div id="quiz-short"></div>
+        </section>
+        <section class="slab">
+            <p id="quiz-count" aria-live="polite"></p>
+            <div class="row"><button type="submit" class="push is-blue" id="quiz-submit">Kumpulkan</button></div>
+        </section>
+    </form>
+
+    <section class="slab" id="quiz-result" hidden tabindex="-1">
+        <h2>Nilai kuis: <span id="quiz-score"></span></h2>
+        <p id="quiz-sum"></p>
+        <div class="row">
+            <a class="push" href="score.html" id="quiz-to-score">Lihat hasil &amp; sertifikat</a>
+            <button type="button" class="push is-plain" id="quiz-again">Ulang kuis</button>
+        </div>
+        <p class="dim" style="margin-top:10px">Pembahasan ada di bawah tiap soal.</p>
+    </section>
+</main>
+<footer class="foot">VLAN BLOK v1.0 &middot; Ryan Ivan Pratama &middot; 2026</footer>
+<script src="../static/app.js"></script>
+<script src="../static/quiz.js"></script>
+</body>
+</html>
